@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COSPLAY STUDIO</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo-wrap" id="logoHomeBtn">
+        <img src="img/logo.png" alt="Cosplay Star" class="logo-img">
+        <img src="img/COS PLAY.png" alt="COS PLAY" class="logo-text-img">
+      </a>
+
+      <div class="header-right" id="headerRight">
+        <nav class="nav-links">
+          <a href="#gallery" class="nav-main-link">Галерея</a>
+          <a href="#ai-helper" class="nav-main-link">Нейро-помощник</a>
+          <a href="#profile" id="navProfileLink" style="display: none;">Личный кабинет</a>
+        </nav>
+        <button class="btn-grunge" id="openAuthBtn">
+          <span>Вход/Регистрация</span>
+        </button>
+      </div>
+    </div>
+    <div class="grunge-line"></div>
+  </header>
+
+  <main id="mainSiteView">
+  
+    <section class="hero">
+      <div class="bg-stars" aria-hidden="true">
+        <img src="img/star.png" alt="" class="bg-star star-left">
+        <img src="img/star.png" alt="" class="bg-star star-right-top">
+        <img src="img/star.png" alt="" class="bg-star star-bottom">
+      </div>
+
+      <div class="hero-frame">
+        <span class="corner c-tl"></span>
+        <span class="corner c-tr"></span>
+        <span class="corner c-bl"></span>
+        <span class="corner c-br"></span>
+
+        <h1 class="hero-title">
+          <span>COSPLAY</span>
+          <span>STUDIO</span>
+        </h1>
+
+        <div class="hero-sub-box">
+          <p class="hero-subtitle">
+            <span>Гибкая система для</span><br>
+            <span>создания и продвижения</span><br>
+            <span>твоих образов</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">ГАЛЕРЕЯ</h2>
+          <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="cyber">Киберпанк</button>
+            <button class="filter-btn" data-filter="anime">Аниме</button>
+            <button class="filter-btn" data-filter="craft">Крафт</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid">
+
+        </div>
+      </div>
+    </section>
+
+    <section id="ai-helper" class="ai-section">
+      <div class="container">
+        <div class="ai-frame">
+          <span class="corner c-tl"></span>
+          <span class="corner c-br"></span>
+
+          <h2 class="section-title" style="margin-bottom: 10px;">НЕЙРО-ПОМОЩНИК</h2>
+          <p class="ai-desc">Подбор материалов для крафта, схемы света для фотосета и план продвижения твоего образа.</p>
+
+          <div class="ai-tags">
+            <button class="ai-tag" data-q="Подскажи материалы для легкой брони">Материалы для брони</button>
+            <button class="ai-tag" data-q="Схема света в фиолетовом неоне">Свет в фиолетовом неоне</button>
+            <button class="ai-tag" data-q="Чеклист вещей на фестиваль">Чеклист на фестиваль</button>
+          </div>
+
+          <form class="ai-form" id="aiForm">
+            <input type="text" id="aiInput" placeholder="Введи запрос для нейро-помощника..." required>
+            <button type="submit" class="btn-grunge"><span>Сгенерировать</span></button>
+          </form>
+
+          <div class="ai-result">
+            <span class="ai-status">SYSTEM // ОТВЕТ:</span>
+            <p id="aiOutput">Выбери быстрый запрос выше или напиши свой вопрос.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="profileView" class="profile-section" style="display: none;">
+    <div class="container">
+      <div class="profile-top-bar">
+        <button class="btn-back" id="backToSiteBtn">← Назад на главную</button>
+        <span class="profile-status-tag">STUDIO PASS // АКТИВЕН</span>
+      </div>
+
+      <div class="profile-grid">
+        <div class="profile-card">
+          <span class="corner c-tl"></span>
+          <span class="corner c-br"></span>
+
+          <div class="profile-avatar" id="profileAvatar">CS</div>
+          <h2 class="profile-nick" id="profileNick">@user</h2>
+          <p class="profile-email" id="profileEmail">user@mail.ru</p>
+
+          <div class="profile-stats">
+            <div class="stat-item">
+              <span class="stat-val" id="userWorksCount">0</span>
+              <span class="stat-label">Образов</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" id="userLikesCount">0</span>
+              <span class="stat-label">Звезд</span>
+            </div>
+          </div>
+
+          <form id="profileEditForm" class="profile-form">
+            <label>Специализация</label>
+            <select id="profileRole">
+              <option value="Косплеер">Косплеер</option>
+              <option value="Крафтер / 3D">Крафтер / 3D</option>
+              <option value="Фотограф / Ретушер">Фотограф / Ретушер</option>
+              <option value="Визажист / Вигмейкер">Визажист / Вигмейкер</option>
+            </select>
+
+            <label>О себе / Ссылки на соцсети</label>
+            <textarea id="profileBio" rows="3" placeholder="Расскажи о своих проектах и фандомах..."></textarea>
+
+            <button type="submit" class="btn-grunge" style="width: 100%;"><span>Сохранить профиль</span></button>
+          </form>
+        </div>
+
+        <div class="profile-workspace">
+          <div class="add-work-box">
+            <h3 class="workspace-title">+ ДОБАВИТЬ НОВЫЙ ОБРАЗ В ГАЛЕРЕЮ</h3>
+            <form id="addWorkForm">
+              <div class="form-row">
+                <input type="text" id="workTitle" placeholder="Название образа (напр. Кибер-самурай)" required>
+                <select id="workCategory">
+                  <option value="cyber">Киберпанк</option>
+                  <option value="anime">Аниме</option>
+                  <option value="craft">Крафт</option>
+                </select>
+              </div>
+              <input type="text" id="workMeta" placeholder="Материалы или описание (напр. EVA-foam // LED)" required>
+              <input type="url" id="workImgUrl" placeholder="Ссылка на фото (или оставь пустым для стандартного)">
+              <button type="submit" class="btn-grunge"><span>Опубликовать образ</span></button>
+            </form>
+          </div>
+
+          <div class="my-works-box">
+            <h3 class="workspace-title">МОИ ОПУБЛИКОВАННЫЕ ОБРАЗЫ</h3>
+            <div id="myWorksList" class="my-works-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeAuthBtn">×</button>
+      
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-mode="login">Вход</button>
+        <button type="button" class="auth-tab" data-mode="register">Регистрация</button>
+      </div>
+
+      <div id="authMessage" class="auth-message"></div>
+
+      <form id="loginForm" class="auth-form">
+        <input type="text" id="loginUser" placeholder="Никнейм или Email" required>
+        <input type="password" id="loginPass" placeholder="Пароль" required>
+        <button type="submit" class="btn-grunge" style="width: 100%;"><span>Войти в студию</span></button>
+      </form>
+
+      <form id="registerForm" class="auth-form" style="display: none;">
+        <input type="text" id="regNick" placeholder="Придумай никнейм (@nick)" required>
+        <input type="email" id="regEmail" placeholder="Email" required>
+        <input type="password" id="regPass" placeholder="Пароль (минимум 4 символа)" required>
+        <input type="password" id="regPassConfirm" placeholder="Повтори пароль" required>
+        <button type="submit" class="btn-grunge" style="width: 100%;"><span>Создать аккаунт</span></button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer class="footer">
+    <div class="grunge-line"></div>
+    <div class="container footer-inner">
+      <span>COSPLAY STUDIO // 2026</span>
+      <span>Все права защищены</span>
+    </div>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute;">
+    <filter id="grunge-corners" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="8" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
